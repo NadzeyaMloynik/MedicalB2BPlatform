@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - include:
+      file: classpath:/db/changelog/changeset/001_create_category_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/002_create_product_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/003_create_images_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/004_create_carts_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/005_create_cart_items_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/006_create_orders_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/007_create_order_items_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/008_create_receipts_table.yml
+  - include:
+      file: classpath:/db/changelog/changeset/009_change_user_id_to_email.yml

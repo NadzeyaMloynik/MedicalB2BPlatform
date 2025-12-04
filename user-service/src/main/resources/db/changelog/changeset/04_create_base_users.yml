@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: nadzeya
+      changes:
+        - insert:
+            tableName: companies
+            columns:
+              - column:
+                  name: name
+                  value: UNI
+              - column:
+                  name: type
+                  value: ADMIN
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: Nadzeya
+              - column:
+                  name: surname
+                  value: Mlyonik
+              - column:
+                  name: birth_date
+                  value: 2005-01-09
+              - column:
+                  name: email
+                  value: director@uni.com
+              - column:
+                  name: role
+                  value: DIRECTOR
+              - column:
+                  name: company_id
+                  valueComputed: "(SELECT id FROM companies WHERE name='UNI')"

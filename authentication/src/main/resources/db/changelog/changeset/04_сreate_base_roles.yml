@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: nadzeya
+      changes:
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: ADMIN
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: BUYER
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: SELLER
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: DIRECTOR
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: OPERATOR

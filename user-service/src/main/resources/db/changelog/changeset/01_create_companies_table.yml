@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+        id: 1
+        author: nadzeya
+        changes:
+          - createTable:
+              tableName: companies
+              columns:
+                - column:
+                    name: id
+                    type: BIGINT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+                - column:
+                    name: name
+                    type: VARCHAR(255)
+                    constraints:
+                      nullable: false
+                      unique: true
+                - column:
+                    name: type
+                    type: VARCHAR(50)
+                    constraints:
+                      nullable: false
+                - column:
+                    name: address
+                    type: VARCHAR(500)
+                - column:
+                    name: contact_email
+                    type: VARCHAR(255)
+                    constraints:
+                      unique: true
+                - column:
+                    name: availability
+                    type: BOOLEAN
+                    defaultValueBoolean: true
+                - column:
+                    name: logo_url
+                    type: VARCHAR(1000)

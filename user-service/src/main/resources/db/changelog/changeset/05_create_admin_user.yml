@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5
+      author: system
+      changes:
+        # Create Admin company if not exists
+        - insert:
+            tableName: companies
+            columns:
+              - column:
+                  name: name
+                  value: Admin Company
+              - column:
+                  name: type
+                  value: ADMIN
+              - column:
+                  name: availability
+                  value: true
+        
+        # Create Admin user
+        # Password: admin123 (BCrypt hash with strength 10)
+        # You can generate hash using: https://bcrypt-generator.com/ or via Spring Security BCryptPasswordEncoder
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: Admin
+              - column:
+                  name: surname
+                  value: Administrator
+              - column:
+                  name: birth_date
+                  value: 1990-01-01
+              - column:
+                  name: email
+                  value: admin@uni.com
+              - column:
+                  name: role
+                  value: ADMIN
+              - column:
+                  name: availability
+                  value: true
+              - column:
+                  name: company_id
+                  valueComputed: "(SELECT id FROM companies WHERE name='Admin Company' AND type='ADMIN' LIMIT 1)"
+      
+      rollback:
+        - delete:
+            tableName: users
+            where: email='admin@uni.com'
+        - delete:
+            tableName: companies
+            where: name='Admin Company' AND type='ADMIN'

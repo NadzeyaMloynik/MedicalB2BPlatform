@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-change-user-id-to-email-in-carts-and-orders
+      author: system
+      changes:
+        # Update carts table
+        - dropColumn:
+            tableName: carts
+            columnName: user_id
+        
+        - addColumn:
+            tableName: carts
+            columns:
+              - column:
+                  name: user_email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        
+        - createIndex:
+            tableName: carts
+            indexName: idx_carts_user_email
+            columns:
+              - column:
+                  name: user_email
+        
+        # Update orders table
+        - dropColumn:
+            tableName: orders
+            columnName: user_id
+        
+        - addColumn:
+            tableName: orders
+            columns:
+              - column:
+                  name: user_email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        
+        - createIndex:
+            tableName: orders
+            indexName: idx_orders_user_email
+            columns:
+              - column:
+                  name: user_email

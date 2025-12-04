@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/product-service-db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1233}
+    driverClassName: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yml
+    enabled: true
+
+server:
+  port: 8082
+  servlet:
+    context-path: /api/product-service
+
+auth:
+  service:
+    url: http://localhost:8081
+
+user:
+  service:
+    url: http://localhost:8080
+
+service:
+  name: product-service
